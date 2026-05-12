@@ -1,0 +1,247 @@
+/* ── Navbar Container ── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background: rgba(10, 10, 15, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(184, 134, 11, 0.15);
+  box-shadow: 0 2px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Brand / Logo ── */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  user-select: none;
+}
+
+.navbar-brand-text {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f0a500;
+  line-height: 1;
+}
+
+.navbar-brand-text span {
+  color: #f0f0f0;
+}
+
+.navbar-brand-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8860b;
+  margin-bottom: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(184, 134, 11, 0.7);
+}
+
+/* ── Nav Center ── */
+.navbar-center {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar-link {
+  font-size: 0.88rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #a0a0b8;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #b8860b;
+  transition: width 0.25s ease;
+}
+
+.navbar-link:hover {
+  color: #f0a500;
+}
+
+.navbar-link:hover::after {
+  width: 100%;
+}
+
+/* ── Right Actions ── */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ── Cart Button ── */
+.cart-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1.1rem;
+  background: rgba(18, 18, 26, 0.9);
+  border: 1px solid rgba(184, 134, 11, 0.35);
+  border-radius: 10px;
+  color: #d0d0e8;
+  font-size: 0.88rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease,
+              box-shadow 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.cart-btn:hover {
+  background: rgba(28, 28, 40, 0.95);
+  border-color: #b8860b;
+  color: #f0a500;
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15),
+              0 4px 18px rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+.cart-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.2);
+}
+
+.cart-btn-icon {
+  display: flex;
+  align-items: center;
+  color: #b8860b;
+  transition: color 0.2s ease;
+}
+
+.cart-btn:hover .cart-btn-icon {
+  color: #f0a500;
+}
+
+.cart-btn-label {
+  display: inline;
+}
+
+/* ── Cart Badge ── */
+.cart-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  background: #b8860b;
+  color: #0a0a0f;
+  font-size: 0.68rem;
+  font-weight: 800;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 2px solid #0a0a0f;
+  box-shadow: 0 0 8px rgba(184, 134, 11, 0.55);
+  animation: badgePop 0.2s ease;
+}
+
+/* ── Divider ── */
+.navbar-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0 0.25rem;
+}
+
+/* ── Mobile Menu Toggle ── */
+.navbar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: rgba(18, 18, 26, 0.9);
+  border: 1px solid rgba(184, 134, 11, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+  color: #a0a0b8;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-toggle:hover {
+  border-color: #b8860b;
+  color: #f0a500;
+}
+
+/* ── Animations ── */
+@keyframes badgePop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1.1rem;
+    height: 60px;
+  }
+
+  .navbar-brand-text {
+    font-size: 1.15rem;
+  }
+
+  .navbar-center {
+    display: none;
+  }
+
+  .cart-btn-label {
+    display: none;
+  }
+
+  .cart-btn {
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 0.9rem;
+  }
+
+  .navbar-brand-text {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+  }
+
+  .navbar-brand-dot {
+    width: 5px;
+    height: 5px;
+  }
+}
